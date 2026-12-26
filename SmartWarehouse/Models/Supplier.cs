@@ -1,7 +1,9 @@
 ﻿using SmartWarehouse.Models.Interfaces;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace SmartWarehouse.Models
 {
@@ -24,12 +26,13 @@ namespace SmartWarehouse.Models
         public string ContactName { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
+        public List<Product> ProductList { get; set; } //o tedarikçinin sağladığı ürünler list.başta boş.inve
 
         public string GetReport()
         {
             //tedarikçinin bilgileri ve sağladığı ürün sayısı
-
-            throw new NotImplementedException();
+            int productCount=ProductList.Count;
+            return $"Tedarikçi Şirketin Adı: {CompanyName}, İletişimdeki Kişi: {ContactName},Telefon No: {Phone}, Mail: {Email}\n{productCount} adet ürün sağlamaktadır.";
         }
     }
 }

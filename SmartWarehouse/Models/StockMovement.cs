@@ -8,10 +8,17 @@ namespace SmartWarehouse.Models
 {
     internal class StockMovement : IEntity
     {
-        public StockMovement()
+
+        public StockMovement(Product product, int quantity, DateTime date, User performedBy, Types type)
         {
             Id = ++_id;
+            Product = product;
+            Quantity = quantity;
+            Date = date;
+            PerformedBy = performedBy;
+            Type = type;
         }
+
         private int _id;
         public int Id { get; }
 

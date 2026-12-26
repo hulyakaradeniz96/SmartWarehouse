@@ -10,6 +10,8 @@ namespace SmartWarehouse.Models
         {
         }
 
+
+        //Yetkilendirme
         public override bool CanDeleteProduct()
         {
             return true;

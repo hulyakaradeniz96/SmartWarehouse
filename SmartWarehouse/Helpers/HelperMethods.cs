@@ -48,6 +48,17 @@ namespace SmartWarehouse.Helpers
             return Console.ReadLine()??"";
         }
 
+        public static bool CheckPositiveOrZeroNumber(decimal number)//decimal=>parada da kontrol
+        {
+            if(number < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(number), "Sayı negatif olamaz.");
+            }
+            else
+            {
+                return true;
+            }
+        }
 
     }
 }

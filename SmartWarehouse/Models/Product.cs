@@ -1,13 +1,14 @@
-﻿using SmartWarehouse.Models.Interfaces;
+﻿using SmartWarehouse.Helpers;
+using SmartWarehouse.Models.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SmartWarehouse.Models
 {
-    abstract class Product : IEntity,IReportable
+    abstract class Product : IEntity, IReportable
     {
-    
+
         private static int _id;
 
         protected Product(string name, Category category, Supplier supplier, decimal purchasePrice, decimal salePrice, int stock, int criticalLevel)
@@ -26,18 +27,55 @@ namespace SmartWarehouse.Models
         public string Name { get; set; }
         public Category Category { get; set; }
         public Supplier Supplier { get; set; }
-
         public decimal PurchasePrice { get; set; }
-        public virtual decimal GetFinalPrice( )
+        public decimal SalePrice { get; set; }
+        public int Stock { get; private set; }
+        public int CriticalLevel { get; set; }
+        public abstract string GetReport();
+        public virtual bool IsCritical()
+        {
+            if (CriticalLevel <= 5)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+
+        public virtual decimal GetFinalPrice()
         {
             return SalePrice;
         }
 
-        public decimal SalePrice { get; set; }
-        public int Stock { get; set; }
-        public int CriticalLevel { get; set; }
-        public abstract string GetReport();
-        //todo:bool IsCritical (hesaplanan property)
+
+        public void IncreaseStock(int amount)
+        {
+            if (HelperMethods.CheckPositiveOrZeroNumber(amount))
+            {
+                Stock += amount;
+            }
+
+        }
+        public void DecreaseStock(int amount)
+        {
+            if (HelperMethods.CheckPositiveOrZeroNumber(amount))
+            {
+                if (Stock < amount)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(amount),"Stok miktarından fazla ürün istediğiniz için işlem iptal edilmiştir.");
+                }
+                else
+                {
+                    Stock-= amount;
+                }
+            }
+
+        }
+
+
 
     }
 }

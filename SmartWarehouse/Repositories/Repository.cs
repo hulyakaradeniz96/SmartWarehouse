@@ -9,7 +9,8 @@ namespace SmartWarehouse.Repositories
 
     {
         private readonly List<T> _items = new();
-        public int Count => _items.Count;
+
+        public int Count=> _items.Count; 
         public T? GetById(int id)
         {
             var item=_items.FirstOrDefault(x => x.Id == id);
@@ -29,7 +30,6 @@ namespace SmartWarehouse.Repositories
             {
                 return false;
             }
-
             return _items.Remove(item);
         }
         public IReadOnlyList<T> GetAll()
@@ -41,6 +41,8 @@ namespace SmartWarehouse.Repositories
         {
             return _items.Where(predicate);
         }
+
+
 
     }
 }
