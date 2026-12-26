@@ -9,5 +9,20 @@ namespace SmartWarehouse.Models
         public Staff(string username, string password, string fullname) : base(username, password, fullname)
         {
         }
+
+        public override bool CanDeleteProduct()
+        {
+            return false;
+        }
+
+        public override bool CanManageCategories()
+        {
+            return false;
+        }
+
+        public override bool CanManageSuppliers()
+        {
+            return false;
+        }
     }
 }

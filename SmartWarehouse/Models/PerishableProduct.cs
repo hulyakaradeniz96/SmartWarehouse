@@ -13,5 +13,18 @@ namespace SmartWarehouse.Models
  
         public DateTime ExpirationDate { get; set; }
 
+        public override decimal GetFinalPrice()
+        { //gelecek büyük. geçmiş küçük
+            if (ExpirationDate < DateTime.Now.AddDays(7))
+            {
+                SalePrice =0.75m * SalePrice;
+            }
+            return SalePrice;
+        }
+
+        public override string GetReport()
+        {
+            return $"Bozulabilir Ürün Adı: {Name}, Kategorisi: {Category.Name},Tedarikçi: {Supplier.CompanyName}, Satış Fiyatı: {GetFinalPrice():C2} , Stok: {Stock}, Son Kullanma Tarihi: {ExpirationDate:dd.MM.yyyy}";
+        }
     }
 }

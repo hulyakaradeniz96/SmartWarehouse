@@ -9,7 +9,7 @@ namespace SmartWarehouse.Models
     {
         public int Id { get; }
         private static int _id;
-protected User( string username, string password, string fullname)
+        protected User( string username, string password, string fullname)
         {
             Id = ++_id;
             Username = username;
@@ -18,10 +18,29 @@ protected User( string username, string password, string fullname)
         }
 
         public string Username { get; set; }
-        public string Password { get; set; }
         public string Fullname { get; set; }
 
-        //todo: bool CheckPassword(string input)
-        //abstract bool CanDeleteProduct(), abstract bool CanManageSuppliers() 
+
+        private string _password;
+
+        public string Password
+        {
+            set { _password = value; }
+        }
+
+        public bool CheckPassword(string pass)
+        {
+            if (_password == pass) return true;
+            else return false;
+        }
+
+
+        public abstract bool CanDeleteProduct();
+        public abstract bool CanManageSuppliers();
+        public abstract bool CanManageCategories();
+
+
+
+
     }
 }

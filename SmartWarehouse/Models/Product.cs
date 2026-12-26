@@ -26,14 +26,17 @@ namespace SmartWarehouse.Models
         public string Name { get; set; }
         public Category Category { get; set; }
         public Supplier Supplier { get; set; }
+
         public decimal PurchasePrice { get; set; }
+        public virtual decimal GetFinalPrice( )
+        {
+            return SalePrice;
+        }
+
         public decimal SalePrice { get; set; }
         public int Stock { get; set; }
         public int CriticalLevel { get; set; }
-        public string GetReport()
-        {
-            throw new NotImplementedException();
-        }
+        public abstract string GetReport();
         //todo:bool IsCritical (hesaplanan property)
 
     }

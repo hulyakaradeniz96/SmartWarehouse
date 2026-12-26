@@ -12,5 +12,10 @@ namespace SmartWarehouse.Models
         }
 
         public DateTime WarrantyMonths { get; set; }
+
+        public override string GetReport()
+        {
+            return $"Elektronik Ürün Adı: {Name}, Kategorisi: {Category.Name},Tedarikçi: {Supplier.CompanyName}, Satış Fiyatı: {GetFinalPrice():C2} , Stok: {Stock}, Son Garanti Tarihi: {WarrantyMonths:dd.MM.yyyy}";
+        }
     }
 }
