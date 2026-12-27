@@ -21,5 +21,16 @@ namespace SmartWarehouse.Models
         public string Description { get; set; }
 
         //GetHashCode() metotları override edilmelidir. Bunun neden gerekli olduğu README'de açıklanmalıdır.
+        public override bool Equals(object? obj)
+        {
+            return obj is Category other && other.Id == Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return Id.GetHashCode();
+        }
+
+
     }
 }

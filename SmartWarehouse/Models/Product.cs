@@ -1,4 +1,5 @@
-﻿using SmartWarehouse.Helpers;
+﻿using SmartWarehouse.Exceptions;
+using SmartWarehouse.Helpers;
 using SmartWarehouse.Models.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -53,7 +54,7 @@ namespace SmartWarehouse.Models
 
         public void IncreaseStock(int amount)
         {
-            if (HelperMethods.CheckPositiveOrZeroNumber(amount))
+            if (HelperMethods.CheckPositiveNumber(amount))
             {
                 Stock += amount;
             }
@@ -61,11 +62,11 @@ namespace SmartWarehouse.Models
         }
         public void DecreaseStock(int amount)
         {
-            if (HelperMethods.CheckPositiveOrZeroNumber(amount))
+            if (HelperMethods.CheckPositiveNumber(amount))
             {
                 if (Stock < amount)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(amount),"Stok miktarından fazla ürün istediğiniz için işlem iptal edilmiştir.");
+                    throw new InsufficientStockException("Stok miktarından fazla ürün istediğiniz için işlem iptal edilmiştir.");
                 }
                 else
                 {
