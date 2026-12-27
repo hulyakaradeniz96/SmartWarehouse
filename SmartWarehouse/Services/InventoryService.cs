@@ -1,4 +1,5 @@
-﻿using SmartWarehouse.Exceptions;
+﻿using SmartWarehouse.DTOs;
+using SmartWarehouse.Exceptions;
 using SmartWarehouse.Helpers;
 using SmartWarehouse.Models;
 using SmartWarehouse.Models.enums;
@@ -28,7 +29,7 @@ namespace SmartWarehouse.Services
             categoriesWithProducts = new Dictionary<Category, List<Product>>();
         }
         #region Product
-
+        const decimal kdvRate = 0.20m;
       
         public void AddProduct(Product newProduct)
         {
@@ -129,37 +130,89 @@ namespace SmartWarehouse.Services
             product.DecreaseStock(quantity);
             stockMovementList.Add(new StockMovement(product, quantity, DateTime.Now, performedBy, Types.StockOut));
         }
-
-        public List<Product> Sell(Dictionary<Product, int> cart, User performedBy)
+        public void AddToCart(List<CartItem> cart, Product product, int quantity)
         {
-            // önce hepsini kontrol et
+            HelperMethods.CheckPositiveNumber(quantity);
+
+            var existing = cart.FirstOrDefault(x => x.Product.Id == product.Id);//eklenmiş ürünse miktar artmslı
+            int inCart = existing?.Quantity ?? 0;   // sepette yoksa 0
+
+            if (product.Stock - inCart < quantity)
+            {
+                throw new InsufficientStockException(
+                    $"{product.Name} için stok yetersiz. Mevcut: {product.Stock}, sepette: {inCart}, istenen: {quantity}");
+            }
+
+            if (existing != null)
+            {
+                existing.Quantity += quantity;
+            }
+            else
+            {
+                cart.Add(new CartItem(product, quantity));
+            }
+        }
+        public SaleSummary Sell(List<CartItem> cart, User performedBy)
+        {
+            CheckStockSufficiency(cart);
+            PerformStockDecrease(cart, performedBy);
+
+            var summary = CalculateTotals(cart);
+            summary.CriticalProducts = ReturnCriticalLevelProducts(cart);
+            return summary;
+        }
+        public SaleSummary CalculateTotals(List<CartItem> cart)
+        {
+            decimal subTotal = cart.Sum(x => x.CartSubTotal);
+            decimal kdv = subTotal * kdvRate;
+
+            return new SaleSummary
+            {
+                SubTotal = subTotal,
+                Kdv = kdv,
+                GrandTotal = subTotal + kdv
+            };
+        }
+        private void CheckStockSufficiency(List<CartItem> cart)
+        {
             foreach (var item in cart)
             {
-                HelperMethods.CheckPositiveNumber(item.Value);
+                HelperMethods.CheckPositiveNumber(item.Quantity);
 
-                if (item.Key.Stock < item.Value)
+                if (item.Product.Stock < item.Quantity)
                 {
                     throw new InsufficientStockException(
-                        $"{item.Key.Name} için stok yetersiz. Mevcut: {item.Key.Stock}, istenen: {item.Value}");
+                        $"{item.Product.Name} için stok yetersiz. Mevcut: {item.Product.Stock}, istenen: {item.Quantity}");
                 }
             }
-
-            // sorun yoksa stokları düş ve hareketleri kaydet
-            foreach (var item in cart)
-            {
-                item.Key.DecreaseStock(item.Value);
-                stockMovementList.Add(new StockMovement(item.Key, item.Value, DateTime.Now, performedBy, Types.Sale));
-            }
-
-            // satış sonrası kritik seviyedeki ürünler
-            return cart.Keys.Where(p => p.IsCritical()).ToList();
         }
 
+        private void PerformStockDecrease(List<CartItem> cart, User performedBy)
+        {
+            foreach (var item in cart)
+            {
+                item.Product.DecreaseStock(item.Quantity);
+                stockMovementList.Add(new StockMovement(item.Product, item.Quantity, DateTime.Now, performedBy, Types.Sale));
+            }
+        }
 
+        private List<Product> ReturnCriticalLevelProducts(List<CartItem> cart)
+        {
+            return cart.Select(x => x.Product).Where(p => p.IsCritical).ToList();
+        }
 
-
+        public IReadOnlyList<StockMovement> GetAllStockMovements()
+        {
+            return stockMovementList.GetAll();
+        }
 
         #endregion
+
+        public IReadOnlyDictionary<Category, List<Product>> GetAllCategoryDictionary()
+        {
+            return categoriesWithProducts.AsReadOnly();
+        }
+
 
 
     }

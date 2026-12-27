@@ -33,18 +33,7 @@ namespace SmartWarehouse.Models
         public int Stock { get; private set; }
         public int CriticalLevel { get; set; }
         public abstract string GetReport();
-        public virtual bool IsCritical()
-        {
-            if (CriticalLevel <= 5)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-
+        public bool IsCritical => Stock <= CriticalLevel;
 
         public virtual decimal GetFinalPrice()
         {
