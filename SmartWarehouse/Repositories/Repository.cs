@@ -22,6 +22,10 @@ namespace SmartWarehouse.Repositories
             {
                 _items.Add(item);
             }
+            else
+            {
+                throw new InvalidOperationException($"Id'si {item.Id} olan kayıt zaten mevcut.");
+            }
         }
         public bool Remove(int id)
         {

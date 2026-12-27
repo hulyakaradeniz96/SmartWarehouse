@@ -26,7 +26,7 @@ namespace SmartWarehouse.Models
         public string ContactName { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
-        public List<Product> ProductList { get; set; } //o tedarikçinin sağladığı ürünler list.başta boş.inve
+        public List<Product> ProductList { get; } = new(); //o tedarikçinin sağladığı ürünler list.başta boş.inve
 
         public string GetReport()
         {
