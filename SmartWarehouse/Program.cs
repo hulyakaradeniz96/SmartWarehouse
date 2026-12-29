@@ -1,6 +1,6 @@
 ﻿using SmartWarehouse.Models;
 using SmartWarehouse.Helpers;
-
+using SmartWarehouse.Services;
 
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -20,10 +20,14 @@ void GetLoginInfo()
     {
         string username = HelperMethods.ReadString("Kullanıcı ismi:");
         string password = HelperMethods.ReadString("Şifre:");
-     
+        //if(AuthService.Login(username, password))
+        //{
+        //    Console.WriteLine("Başarılı giriş");
+        //    succesfulEntrance = true;
+        //}
     }
 
-    
+    Console.WriteLine("Başarılı giriş");
 }
 
 void Welcome()
