@@ -1,38 +1,19 @@
-﻿using SmartWarehouse.Models;
-using SmartWarehouse.Helpers;
+﻿using SmartWarehouse;
+using SmartWarehouse.Models;
+using SmartWarehouse.Repositories;
 using SmartWarehouse.Services;
 
+var users = new Repository<User>();
+var products = new Repository<Product>();
+var categories = new Repository<Category>();
+var suppliers = new Repository<Supplier>();
+var movements = new Repository<StockMovement>();
 
-Console.OutputEncoding = System.Text.Encoding.UTF8;
-Admin admin = new Admin("admin", "1234", "Hafsa Eker");
-Admin admin2 = new Admin("admin2", "6789", "Celal Eker");
+var authService = new AuthService(users);
+var inventoryService = new InventoryService(products, categories, suppliers, movements);
+var searchService = new SearchService(products);
+var reportService = new ReportService(inventoryService);
 
-Staff staff = new Staff("staff", "1111", "Hamza Eker");
-Staff staff2 = new Staff("staff", "2222", "Ömer Eker");
-
-Welcome();
-GetLoginInfo();
-
-void GetLoginInfo()
-{
-    bool succesfulEntrance=false;
-    while (!succesfulEntrance)
-    {
-        string username = HelperMethods.ReadString("Kullanıcı ismi:");
-        string password = HelperMethods.ReadString("Şifre:");
-        //if(AuthService.Login(username, password))
-        //{
-        //    Console.WriteLine("Başarılı giriş");
-        //    succesfulEntrance = true;
-        //}
-    }
-
-    Console.WriteLine("Başarılı giriş");
-}
-
-void Welcome()
-{
-    Console.WriteLine("=====AKILLI DEPO SİSTEMİ=====");
-    
-    
-}
+var menu = new ConsoleMenu(authService, inventoryService, searchService, reportService);
+menu.Setup();
+// menu.Run();   // ana menüyü yazınca aç

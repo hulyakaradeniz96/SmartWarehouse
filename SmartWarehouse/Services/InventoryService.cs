@@ -85,7 +85,7 @@ namespace SmartWarehouse.Services
             product.Supplier = newSupplier;
         }
 
-        public IReadOnlyList<Product> GetProducts()
+        public IReadOnlyList<Product> GetAllProducts()
         {
             return productList.GetAll();
         }

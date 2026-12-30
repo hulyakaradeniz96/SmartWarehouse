@@ -17,7 +17,10 @@ namespace SmartWarehouse.Services
         {
             _users = users;
         }
-
+        public void AddUser(User user)
+        {
+            _users.Add(user);
+        }
         public bool Login(string username, string password)
         {
             var user = _users.Find(u => u.Username == username).FirstOrDefault();

@@ -32,7 +32,7 @@ namespace SmartWarehouse.Models
         {
             //tedarikçinin bilgileri ve sağladığı ürün sayısı
             int productCount=ProductList.Count;
-            return $"Tedarikçi Şirketin Adı: {CompanyName}, İletişimdeki Kişi: {ContactName},Telefon No: {Phone}, Mail: {Email}\n{productCount} adet ürün sağlamaktadır.";
+            return $"Tedarikçi Şirketin Adı: {CompanyName}, İletişimdeki Kişi: {ContactName},Telefon No: {Phone}, Mail: {Email}\n{productCount} adet ürün çeşidi sağlamaktadır.";
         }
     }
 }
