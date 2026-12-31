@@ -19,7 +19,7 @@ namespace SmartWarehouse.Models
             Type = type;
         }
 
-        private int _id;
+        private static int _id;
         public int Id { get; }
 
         public Product Product { get; set; }

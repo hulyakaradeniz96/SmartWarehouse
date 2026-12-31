@@ -4,22 +4,21 @@ using System.Text;
 
 namespace SmartWarehouse.Models
 {
-    internal class PerishableProduct:Product
+    internal class PerishableProduct : Product
     {
-        public PerishableProduct(string name, Category category, Supplier supplier, decimal purchasePrice, decimal salePrice, int stock, int criticalLevel,DateTime expirationDate) : base(name, category, supplier, purchasePrice, salePrice, stock, criticalLevel)
+        public PerishableProduct(string name, Category category, Supplier supplier, decimal purchasePrice, decimal salePrice, int stock, int criticalLevel, DateTime expirationDate) : base(name, category, supplier, purchasePrice, salePrice, stock, criticalLevel)
         {
             ExpirationDate = expirationDate;
         }
- 
+
         public DateTime ExpirationDate { get; set; }
 
         public override decimal GetFinalPrice()
         { //gelecek büyük. geçmiş küçük
-            if (ExpirationDate < DateTime.Now.AddDays(7))
-            {
-                SalePrice =0.75m * SalePrice;
-            }
-            return SalePrice;
+            // Son kullanma tarihine 7 günden az kaldıysa (geçmişse de) %25 indirim
+            if (ExpirationDate < DateTime.Today.AddDays(7))
+                return 0.75m * SalePrice;
+            else { return SalePrice; }
         }
 
         public override string GetReport()
